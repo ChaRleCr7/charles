@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exam Marks Checker</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; flex-direction: column; align-items: center; min-height: 100vh; margin: 0; background: #f4f4f9; }
+        .container { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 350px; margin-top: 50px; text-align: center; }
+        input { width: 100%; margin: 10px 0; padding: 12px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #0056b3; }
+        #result { margin-top: 20px; padding: 15px; border-radius: 6px; display: none; }
+        .pass { background: #d4edda; color: #155724; }
+        .fail { background: #f8d7da; color: #721c24; }
+        footer { margin-top: auto; width: 100%; background: #333; color: white; padding: 20px; text-align: center; }
+        .skills { font-size: 0.8em; color: #bbb; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Exam Portal</h2>
+        
+        <div id="step1">
+            <input type="text" id="rollNo" placeholder="Enter Roll Number (e.g. 01)">
+            <button onclick="checkRoll()">Next</button>
+        </div>
+
+        <div id="step2" style="display:none;">
+            <p>Confirm your Gmail:</p>
+            <input type="email" id="email" placeholder="example@gmail.com">
+            <button onclick="getMarks()">Check Results</button>
+        </div>
+
+        <div id="result"></div>
+    </div>
+
+    <footer>
+        <h3>Charles B.</h3>
+        <p>2nd Sem Bsc AIML</p>
+        <p class="skills">Skills: HTML, CSS, JS, React, Node, MySQL, MongoDB, C, R</p>
+    </footer>
+
+    <script>
+        function checkRoll() {
+            const roll = document.getElementById('rollNo').value;
+            if(roll >= 1 && roll <= 20) {
+                document.getElementById('step1').style.display = 'none';
+                document.getElementById('step2').style.display = 'block';
+            } else {
+                alert("Please enter a valid roll number between 01 and 20");
+            }
+        }
+
+        async function getMarks() {
+            const rollNo = document.getElementById('rollNo').value;
+            const email = document.getElementById('email').value;
+            const resultDiv = document.getElementById('result');
+
+            try {
+                const response = await fetch('/check-marks', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ rollNo, email })
+                });
+
+                const data = await response.json();
+
+                resultDiv.style.display = 'block';
+                if (response.ok) {
+                    const isPass = data.status === 'PASS';
+                    resultDiv.className = isPass ? 'pass' : 'fail';
+                    resultDiv.innerHTML = `
+                        <strong>Marks: ${data.marks}/100</strong><br>
+                        Result: ${data.status}
+                    `;
+                } else {
+                    resultDiv.className = 'fail';
+                    resultDiv.innerText = data.message;
+                }
+            } catch (error) {
+                alert("Server Error. Make sure your server is running.");
+            }
+        }
+    </script>
+</body>
+</html>

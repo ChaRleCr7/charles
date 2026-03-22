@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Exam Results Portal</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 50px; }
+        .container { border: 1px solid #ccc; padding: 20px; border-radius: 10px; width: 300px; }
+        input { width: 100%; margin: 10px 0; padding: 8px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: blue; color: white; border: none; cursor: pointer; }
+        footer { margin-top: 50px; border-top: 1px solid #eee; padding: 20px; text-align: center; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="app">
+        <h2>Check Marks</h2>
+        <div id="step1">
+            <input type="text" id="rollNo" placeholder="Enter Roll Number (01-20)">
+            <button onclick="checkRoll()">Next</button>
+        </div>
+        <div id="step2" style="display:none;">
+            <input type="email" id="email" placeholder="Enter Gmail to confirm">
+            <button onclick="getMarks()">View Result</button>
+        </div>
+        <div id="result" style="margin-top:20px; font-weight:bold;"></div>
+    </div>
+
+    <footer>
+        <h3>Charles B.</h3>
+        <p>2nd Sem Bsc AIML</p>
+        <p>Skills: HTML, CSS, JS, React, Node, MySQL, MongoDB, C, R</p>
+    </footer>
+
+    <script>
+        function checkRoll() {
+            const roll = document.getElementById('rollNo').value;
+            if(roll >= 1 && roll <= 20) {
+                document.getElementById('step1').style.display = 'none';
+                document.getElementById('step2').style.display = 'block';
+            } else {
+                alert("Enter a valid roll number between 01 and 20");
+            }
+        }
+        function getMarks() {
+            // We will connect this to the DB later!
+            document.getElementById('result').innerText = "Database connection coming soon...";
+        }
+    </script>
+</body>
+</html>

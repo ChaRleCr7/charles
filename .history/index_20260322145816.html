@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charles B. | Exam Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --success: #22c55e;
+            --danger: #ef4444;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg);
+            background-image: radial-gradient(circle at top right, #1e1b4b, #0f172a);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Hero Header */
+        header {
+            text-align: center;
+            padding: 60px 20px 20px;
+        }
+
+        header h1 { font-size: 2.5rem; margin-bottom: 10px; background: linear-gradient(to right, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        header p { color: var(--text-dim); font-size: 1.1rem; }
+
+        /* Main Glass Card */
+        .container { 
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px; 
+            border-radius: 24px; 
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); 
+            width: 100%;
+            max-width: 400px; 
+            box-sizing: border-box;
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover { transform: translateY(-5px); }
+
+        h2 { font-weight: 600; margin-bottom: 25px; text-align: center; }
+
+        input { 
+            width: 100%; 
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 14px; 
+            margin: 12px 0; 
+            border-radius: 12px; 
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        input:focus { border-color: var(--primary); }
+
+        button { 
+            width: 100%; 
+            padding: 14px; 
+            background: var(--primary); 
+            color: white; 
+            border: none; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            font-weight: 600;
+            font-size: 1rem;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        button:hover { background: var(--primary-hover); box-shadow: 0 0 20px rgba(99, 102, 241, 0.4); }
+
+        /* Results Display */
+        #result { 
+            margin-top: 25px; 
+            padding: 20px; 
+            border-radius: 12px; 
+            display: none; 
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .pass-box { border: 1px solid var(--success); color: var(--success); background: rgba(34, 197, 94, 0.1); }
+        .fail-box { border: 1px solid var(--danger); color: var(--danger); background: rgba(239, 68, 68, 0.1); }
+
+        /* Info Section */
+        .info-section {
+            max-width: 600px;
+            margin: 40px 20px;
+            color: var(--text-dim);
+            text-align: center;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Modern Footer Portfolio */
+        footer { 
+            margin-top: auto; 
+            width: 100%; 
+            background: rgba(0, 0, 0, 0.3); 
+            padding: 40px 0; 
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+        .footer-name { font-size: 1.5rem; font-weight: 700; margin-bottom: 5px; }
+        .footer-tag { color: var(--primary); font-weight: 600; margin-bottom: 15px; }
+        
+        .skills-grid { 
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: center; 
+            gap: 10px; 
+            margin-top: 15px;
+        }
+
+        .skill-badge { 
+            background: rgba(255, 255, 255, 0.05); 
+            padding: 5px 12px; 
+            border-radius: 20px; 
+            font-size: 0.75rem; 
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>SmartCheck Exam Portal</h1>
+        <p>Instant access to your academic performance</p>
+    </header>
+
+    <div class="container">
+        <div id="step1">
+            <h2>Enter Roll Number</h2>
+            <input type="text" id="rollNo" placeholder="Roll No (01-20)" maxlength="2">
+            <button onclick="checkRoll()">Verify Roll Number</button>
+        </div>
+
+        <div id="step2" style="display:none;">
+            <h2>Verify Identity</h2>
+            <p style="color: var(--text-dim); font-size: 0.85rem;">Please enter your registered Gmail address.</p>
+            <input type="email" id="email" placeholder="name@gmail.com">
+            <button onclick="getMarks()">Fetch My Results</button>
+        </div>
+
+        <div id="result"></div>
+    </div>
+
+    <div class="info-section">
+        <p><strong>Security Note:</strong> This portal uses TiDB Cloud Serverless database with SSL encryption. Ensure your roll number and Gmail match exactly as per the institution's records.</p>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-name">Charles B.</div>
+            <div class="footer-tag">BSc AIML • Semester 2</div>
+            <div class="skills-grid">
+                <span class="skill-badge">HTML5</span>
+                <span class="skill-badge">CSS3</span>
+                <span class="skill-badge">JavaScript</span>
+                <span class="skill-badge">React</span>
+                <span class="skill-badge">Node.js</span>
+                <span class="skill-badge">MySQL</span>
+                <span class="skill-badge">MongoDB</span>
+                <span class="skill-badge">C Language</span>
+                <span class="skill-badge">R Programming</span>
+            </div>
+            <p style="margin-top: 25px; font-size: 0.7rem; color: #444;">© 2024 Developed by Charles B.</p>
+        </div>
+    </footer>
+
+    <script>
+        function checkRoll() {
+            const roll = document.getElementById('rollNo').value;
+            if(roll >= 1 && roll <= 20) {
+                document.getElementById('step1').style.display = 'none';
+                document.getElementById('step2').style.display = 'block';
+            } else {
+                alert("Invalid Roll Number. Please try 01 through 20.");
+            }
+        }
+
+        async function getMarks() {
+            const rollNo = document.getElementById('rollNo').value;
+            const email = document.getElementById('email').value;
+            const resultDiv = document.getElementById('result');
+
+            try {
+                const response = await fetch('/check-marks', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ rollNo, email })
+                });
+
+                const data = await response.json();
+                resultDiv.style.display = 'block';
+
+                if (response.ok) {
+                    const isPass = data.status === 'PASS';
+                    resultDiv.className = isPass ? 'pass-box' : 'fail-box';
+                    resultDiv.innerHTML = `
+                        <h3 style="margin: 0;">${isPass ? 'Congratulations!' : 'Keep Trying!'}</h3>
+                        <div style="font-size: 2rem; margin: 10px 0; font-weight: 700;">${data.marks}/100</div>
+                        <div style="text-transform: uppercase; letter-spacing: 2px; font-weight: 600;">${data.status}</div>
+                    `;
+                } else {
+                    resultDiv.className = 'fail-box';
+                    resultDiv.innerText = data.message;
+                }
+            } catch (error) {
+                alert("Network error. Is your server running?");
+            }
+        }
+    </script>
+</body>
+</html>
