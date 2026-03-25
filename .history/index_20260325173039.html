@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charles B. | Full-Stack Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --success: #22c55e;
+            --danger: #ef4444;
+        }
+
+        * { box-sizing: border-box; }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg);
+            background-image: radial-gradient(circle at top right, #1e1b4b, #0f172a);
+            color: var(--text-main);
+            margin: 0;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- VIEW MANAGEMENT --- */
+        .view {
+            display: none;
+            width: 100%;
+            min-height: 100vh;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .view.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- PORTFOLIO VIEW STYLES --- */
+        .profile-img {
+            width: 150px; height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary);
+            box-shadow: 0 0 40px rgba(99, 102, 241, 0.4);
+            margin-bottom: 20px;
+        }
+
+        .hero-name { font-size: 3.5rem; font-weight: 800; margin: 0; background: linear-gradient(to right, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        .portfolio-grid {
+            max-width: 1100px; width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+            padding: 0 20px;
+        }
+
+        .portfolio-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 30px;
+            border-radius: 24px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 24px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover { background: var(--primary-hover); transform: scale(1.05); }
+
+        /* --- EXAM PORTAL VIEW STYLES --- */
+        .portal-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 16px;
+            margin: 12px 0;
+            border-radius: 12px;
+            color: white;
+            outline: none;
+        }
+
+        .back-link {
+            margin-top: 25px;
+            color: var(--text-dim);
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-decoration: underline;
+        }
+
+        #result { 
+            margin-top: 25px; padding: 20px; border-radius: 12px; display: none; 
+        }
+        .pass-box { border: 1px solid var(--success); color: var(--success); background: rgba(34, 197, 94, 0.1); }
+        .fail-box { border: 1px solid var(--danger); color: var(--danger); background: rgba(239, 68, 68, 0.1); }
+
+        .skill-badge {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            margin: 4px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <main id="portfolio-view" class="view active">
+        <img src="charles.jpeg" alt="Charles B." class="profile-img">
+        <h1 class="hero-name">Charles B.</h1>
+        <p style="color: var(--primary); letter-spacing: 2px; font-weight: 600;">FULL-STACK DEVELOPER</p>
+
+        <div class="portfolio-grid">
+            <div class="portfolio-card">
+                <h3>About Me</h3>
+                <p>BSc AIML Semester 2 student focusing on high-performance web architecture and cloud database integration.</p>
+                <div>
+                    <span class="skill-badge">Node.js</span>
+                    <span class="skill-badge">Express</span>
+                    <span class="skill-badge">TiDB Cloud</span>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <h3>SmartCheck Exam Portal</h3>
+                <p>Instant access to your academic performance. Secure, encrypted results retrieval system.</p>
+                <button class="btn" onclick="showView('portal-view')">Launch Project →</button>
+            </div>
+
+            <div class="portfolio-card">
+                <h3>Technical Stack</h3>
+                <p>Building with modern tools for scalability and security.</p>
+                <div>
+                    <span class="skill-badge">MySQL</span>
+                    <span class="skill-badge">JavaScript</span>
+                    <span class="skill-badge">Python</span>
+                </div>
+            </div>
+        </div>
+        
+        <footer style="margin-top: 40px; color: #444; font-size: 0.8rem;">
+            © 2026 Developed by Charles B.
+        </footer>
+    </main>
+
+    <section id="portal-view" class="view">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 5px;">SmartCheck Portal</h2>
+            <p style="color: var(--text-dim);">Academic Results Gateway</p>
+        </div>
+
+        <div class="portal-container">
+            <div id="step1">
+                <input type="text" id="rollNo" placeholder="Enter Roll Number (01-20)" maxlength="2">
+                <button class="btn" style="width: 100%;" onclick="checkRoll()">Verify Roll Number</button>
+            </div>
+
+            <div id="step2" style="display:none;">
+                <p style="color: var(--text-dim); font-size: 0.85rem; margin-bottom: 10px;">Verify registered Gmail address.</p>
+                <input type="email" id="email" placeholder="name@gmail.com">
+                <button class="btn" style="width: 100%;" onclick="getMarks()">Fetch My Results</button>
+            </div>
+
+            <div id="result"></div>
+        </div>
+
+        <div class="back-link" onclick="showView('portfolio-view')">
+            ← Back to Portfolio
+        </div>
+    </section>
+
+    <script>
+        // VIEW SWITCHER LOGIC
+        function showView(viewId) {
+            // Hide all views
+            document.querySelectorAll('.view').forEach(view => {
+                view.classList.remove('active');
+            });
+            // Show requested view
+            document.getElementById(viewId).classList.add('active');
+            // Reset portal if going back
+            if(viewId === 'portfolio-view') {
+                document.getElementById('step1').style.display = 'block';
+                document.getElementById('step2').style.display = 'none';
+                document.getElementById('result').style.display = 'none';
+                document.getElementById('rollNo').value = '';
+                document.getElementById('email').value = '';
+            }
+        }
+
+        // PORTAL LOGIC
+        function checkRoll() {
+            const roll = document.getElementById('rollNo').value;
+            if(roll >= 1 && roll <= 20) {
+                document.getElementById('step1').style.display = 'none';
+                document.getElementById('step2').style.display = 'block';
+            } else {
+                alert("Invalid Roll Number. Use 01-20.");
+            }
+        }
+
+        async function getMarks() {
+            const rollNo = document.getElementById('rollNo').value;
+            const email = document.getElementById('email').value;
+            const resultDiv = document.getElementById('result');
+
+            try {
+                const response = await fetch('/check-marks', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ rollNo, email })
+                });
+
+                const data = await response.json();
+                resultDiv.style.display = 'block';
+
+                if (response.ok) {
+                    const isPass = data.status === 'PASS';
+                    resultDiv.className = isPass ? 'pass-box' : 'fail-box';
+                    resultDiv.innerHTML = `
+                        <h3 style="margin: 0;">${isPass ? 'Success!' : 'Keep Trying!'}</h3>
+                        <div style="font-size: 2.5rem; margin: 10px 0; font-weight: 800;">${data.marks}/100</div>
+                        <div style="text-transform: uppercase; letter-spacing: 2px; font-weight: 600;">${data.status}</div>
+                    `;
+                } else {
+                    resultDiv.className = 'fail-box';
+                    resultDiv.innerText = data.message;
+                }
+            } catch (error) {
+                alert("Network error. Is the server running?");
+            }
+        }
+    </script>
+</body>
+</html>

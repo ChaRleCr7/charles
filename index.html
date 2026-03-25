@@ -3,200 +3,393 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Charles B. | Exam Portal</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>Charles B. | Full-Stack Developer & AI Specialist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #6366f1;
             --primary-hover: #4f46e5;
-            --bg: #0f172a;
-            --card-bg: rgba(255, 255, 255, 0.05);
+            --bg: #030712;
+            --card-bg: rgba(255, 255, 255, 0.03);
             --text-main: #f8fafc;
             --text-dim: #94a3b8;
-            --success: #22c55e;
-            --danger: #ef4444;
+            --accent: #10b981;
         }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body { 
             font-family: 'Inter', sans-serif; 
             background-color: var(--bg);
-            background-image: radial-gradient(circle at top right, #1e1b4b, #0f172a);
+            background-image: 
+                radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(192, 132, 252, 0.1) 0%, transparent 50%);
             color: var(--text-main);
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-        }
-
-        /* Hero Header */
-        header {
-            text-align: center;
-            padding: 60px 20px 20px;
-        }
-
-        header h1 { font-size: 2.5rem; margin-bottom: 10px; background: linear-gradient(to right, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        header p { color: var(--text-dim); font-size: 1.1rem; }
-
-        /* Main Glass Card */
-        .container { 
-            background: var(--card-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 40px; 
-            border-radius: 24px; 
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); 
-            width: 100%;
-            max-width: 400px; 
-            box-sizing: border-box;
-            transition: transform 0.3s ease;
-        }
-
-        .container:hover { transform: translateY(-5px); }
-
-        h2 { font-weight: 600; margin-bottom: 25px; text-align: center; }
-
-        input { 
-            width: 100%; 
-            background: rgba(0, 0, 0, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 14px; 
-            margin: 12px 0; 
-            border-radius: 12px; 
-            color: white;
-            font-size: 1rem;
-            outline: none;
-            transition: border 0.3s;
-        }
-
-        input:focus { border-color: var(--primary); }
-
-        button { 
-            width: 100%; 
-            padding: 14px; 
-            background: var(--primary); 
-            color: white; 
-            border: none; 
-            border-radius: 12px; 
-            cursor: pointer; 
-            font-weight: 600;
-            font-size: 1rem;
-            margin-top: 10px;
-            transition: all 0.3s;
-        }
-
-        button:hover { background: var(--primary-hover); box-shadow: 0 0 20px rgba(99, 102, 241, 0.4); }
-
-        /* Results Display */
-        #result { 
-            margin-top: 25px; 
-            padding: 20px; 
-            border-radius: 12px; 
-            display: none; 
-            text-align: center;
-            animation: fadeIn 0.5s ease;
-        }
-
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-        .pass-box { border: 1px solid var(--success); color: var(--success); background: rgba(34, 197, 94, 0.1); }
-        .fail-box { border: 1px solid var(--danger); color: var(--danger); background: rgba(239, 68, 68, 0.1); }
-
-        /* Info Section */
-        .info-section {
-            max-width: 600px;
-            margin: 40px 20px;
-            color: var(--text-dim);
-            text-align: center;
-            font-size: 0.9rem;
+            overflow-x: hidden;
             line-height: 1.6;
         }
 
-        /* Modern Footer Portfolio */
-        footer { 
-            margin-top: auto; 
-            width: 100%; 
-            background: rgba(0, 0, 0, 0.3); 
-            padding: 40px 0; 
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        /* --- VIEW MANAGEMENT --- */
+        .view {
+            display: none;
+            width: 100%;
+            min-height: 100vh;
         }
 
-        .footer-content { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
-        .footer-name { font-size: 1.5rem; font-weight: 700; margin-bottom: 5px; }
-        .footer-tag { color: var(--primary); font-weight: 600; margin-bottom: 15px; }
-        
-        .skills-grid { 
-            display: flex; 
-            flex-wrap: wrap; 
-            justify-content: center; 
-            gap: 10px; 
-            margin-top: 15px;
+        .view.active { display: block; animation: slideUp 0.6s cubic-bezier(0.23, 1, 0.32, 1); }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        .skill-badge { 
-            background: rgba(255, 255, 255, 0.05); 
-            padding: 5px 12px; 
-            border-radius: 20px; 
-            font-size: 0.75rem; 
+        /* --- PORTFOLIO LAYOUT --- */
+        .portfolio-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary);
+            box-shadow: 0 0 50px rgba(99, 102, 241, 0.3);
+            margin-bottom: 30px;
+        }
+
+        .hero-name { 
+            font-size: 4.5rem; 
+            font-weight: 800; 
+            letter-spacing: -2px;
+            background: linear-gradient(to right, #818cf8, #c084fc, #818cf8);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientText 5s linear infinite;
+        }
+
+        @keyframes gradientText { to { background-position: 200% center; } }
+
+        .hero-tag { font-size: 1.25rem; color: var(--text-dim); margin-top: 10px; font-weight: 300; }
+
+        /* Content Sections */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 60px 0 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title::after {
+            content: "";
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            flex-grow: 1;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 32px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--primary);
+            transform: translateY(-10px);
+        }
+
+        .card h3 { font-size: 1.5rem; margin-bottom: 15px; color: var(--primary); }
+
+        /* Special Project Card */
+        .project-card.featured {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(0, 0, 0, 0));
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        /* Skills Badges */
+        .badge-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+        .badge {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            color: var(--text-main);
             border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn:hover { background: var(--primary-hover); box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3); }
+
+        /* Timeline Placeholder */
+        .timeline-item {
+            border-left: 2px solid var(--primary);
+            padding-left: 20px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        .timeline-item::before {
+            content: "";
+            width: 12px; height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+            position: absolute;
+            left: -7px; top: 5px;
+        }
+
+        /* --- PORTAL VIEW STYLES --- */
+        .portal-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 50px;
+            border-radius: 40px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+        }
+
+        input {
+            width: 100%;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 18px;
+            border-radius: 15px;
+            color: white;
+            font-size: 1rem;
+            margin: 15px 0;
+            outline: none;
+        }
+
+        .back-btn {
+            margin-top: 40px;
+            color: var(--text-dim);
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .back-btn:hover { color: var(--primary); }
+
+        #result { margin-top: 30px; border-radius: 20px; padding: 25px; display: none; }
+        .pass-box { background: rgba(16, 185, 129, 0.1); border: 1px solid var(--accent); color: var(--accent); }
+        .fail-box { background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; color: #ef4444; }
+
+        footer { text-align: center; padding: 100px 0 50px; color: #334155; }
+
+        @media (max-width: 768px) {
+            .hero-name { font-size: 2.8rem; }
+            .project-card.featured { flex-direction: column; text-align: center; gap: 30px; }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>SmartCheck Exam Portal</h1>
-        <p>Instant access to your academic performance</p>
-    </header>
+    <main id="portfolio-view" class="view active">
+        <div class="portfolio-wrapper">
+            
+            <section class="hero">
+                <img src="charles.jpeg" alt="Charles B." class="profile-img">
+                <h1 class="hero-name">Charles B.</h1>
+                <p class="hero-tag">Architecting the future of Full-Stack & AI Systems</p>
+            </section>
 
-    <div class="container">
-        <div id="step1">
-            <h2>Enter Roll Number</h2>
-            <input type="text" id="rollNo" placeholder="Roll No (01-20)" maxlength="2">
-            <button onclick="checkRoll()">Verify Roll Number</button>
-        </div>
-
-        <div id="step2" style="display:none;">
-            <h2>Verify Identity</h2>
-            <p style="color: var(--text-dim); font-size: 0.85rem;">Please enter your registered Gmail address.</p>
-            <input type="email" id="email" placeholder="name@gmail.com">
-            <button onclick="getMarks()">Fetch My Results</button>
-        </div>
-
-        <div id="result"></div>
-    </div>
-
-    <div class="info-section">
-        <p><strong>Security Note:</strong> This portal uses TiDB Cloud Serverless database with SSL encryption. Ensure your roll number and Gmail match exactly as per the institution's records.</p>
-    </div>
-
-    <footer>
-        <div class="footer-content">
-            <div class="footer-name">Charles B.</div>
-            <div class="footer-tag">BSc AIML • Semester 2</div>
-            <div class="skills-grid">
-                <span class="skill-badge">HTML5</span>
-                <span class="skill-badge">CSS3</span>
-                <span class="skill-badge">JavaScript</span>
-                <span class="skill-badge">Node.js</span>
-                <span class="skill-badge">MySQL</span>
-                <span class="skill-badge">MongoDB</span>
-                <span class="skill-badge">C Language</span>
-                <span class="skill-badge">R Programming</span>
+            <h2 class="section-title">Core Focus</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Full Stack Engineering</h3>
+                    <p>Building production-ready applications with the MERN stack and SQL alternatives like TiDB. Focused on security, scalability, and seamless user experiences.</p>
+                </div>
+                <div class="card">
+                    <h3>AI & Machine Learning</h3>
+                    <p>Currently researching neural network optimization and data preprocessing techniques in Semester 2 of my BSc AIML journey.</p>
+                </div>
             </div>
-            <p style="margin-top: 25px; font-size: 0.7rem; color: #444;">© 2024 Developed by Charles B.</p>
+
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="grid">
+                <div class="card project-card featured">
+                    <div style="max-width: 600px;">
+                        <h3>SmartCheck Exam Portal</h3>
+                        <p style="margin-bottom: 20px;">A high-security academic gateway that fetches real-time student performance from a cloud-native TiDB database. Features end-to-end verification and instant result rendering.</p>
+                        <div class="badge-group">
+                            <span class="badge">Node.js</span>
+                            <span class="badge">TiDB Cloud</span>
+                            <span class="badge">Express</span>
+                            <span class="badge">SSL/TLS</span>
+                        </div>
+                    </div>
+                    <button class="btn" onclick="showView('portal-view')">Launch Project →</button>
+                </div>
+
+                <div class="card">
+                    <h3>Database Visualizer</h3>
+                    <p>A custom tool to visualize relational database schemas in real-time, helping developers understand complex data structures.</p>
+                    <div class="badge-group">
+                        <span class="badge">MySQL</span>
+                        <span class="badge">D3.js</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Predictive Grade Model</h3>
+                    <p>An AI prototype that predicts student outcomes based on historical attendance and internal assessment data.</p>
+                    <div class="badge-group">
+                        <span class="badge">Python</span>
+                        <span class="badge">R</span>
+                        <span class="badge">Scikit-Learn</span>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title">Academic Journey</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="timeline-item">
+                        <h4>BSc in AI & Machine Learning</h4>
+                        <p style="color: var(--primary);">Ongoing • Semester 2</p>
+                        <p style="font-size: 0.9rem; margin-top: 5px;">Specializing in computational logic and data architecture.</p>
+                    </div>
+                    <div class="timeline-item" style="margin-bottom: 0;">
+                        <h4>Higher Secondary Certification</h4>
+                        <p style="color: var(--primary);">Completed</p>
+                        <p style="font-size: 0.9rem; margin-top: 5px;">Focused on Advanced Mathematics and Computer Science.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Technical Mastery</h3>
+                    <div class="badge-group">
+                        <span class="badge">JavaScript (ES6+)</span>
+                        <span class="badge">Node.js</span>
+                        <span class="badge">Express.js</span>
+                        <span class="badge">MySQL</span>
+                        <span class="badge">TiDB Cloud</span>
+                        <span class="badge">MongoDB</span>
+                        <span class="badge">Python</span>
+                        <span class="badge">R Programming</span>
+                        <span class="badge">C / C++</span>
+                        <span class="badge">Git / GitHub</span>
+                        <span class="badge">REST APIs</span>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title">Testimonials & Peer Reviews</h2>
+            <div class="grid">
+                <div class="card">
+                    <p style="font-style: italic; color: var(--text-dim);">"Charles has an uncanny ability to simplify complex database structures into functional, beautiful web applications."</p>
+                    <p style="margin-top: 20px; font-weight: 700; font-size: 0.9rem;">— Academic Peer Review</p>
+                </div>
+                <div class="card">
+                    <p style="font-style: italic; color: var(--text-dim);">"The implementation of the SmartCheck portal shows a high level of understanding of secure data handling."</p>
+                    <p style="margin-top: 20px; font-weight: 700; font-size: 0.9rem;">— Project Supervisor</p>
+                </div>
+            </div>
+
+            <footer>
+                <p>© 2026 Charles B. Portfolio | Built with Love, Code, and TiDB</p>
+            </footer>
         </div>
-    </footer>
+    </main>
+
+    <section id="portal-view" class="view">
+        <div class="portal-wrapper">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <h2 style="font-size: 3rem; margin-bottom: 10px;">SmartCheck</h2>
+                <p style="color: var(--primary); font-weight: 700; letter-spacing: 2px;">SECURE ACCESS PORTAL</p>
+            </div>
+
+            <div class="glass-panel">
+                <div id="step1">
+                    <h3 style="margin-bottom: 20px;">Verification</h3>
+                    <input type="text" id="rollNo" placeholder="Student Roll No (01-20)" maxlength="2">
+                    <button class="btn" style="width: 100%;" onclick="checkRoll()">Start Verification</button>
+                </div>
+
+                <div id="step2" style="display:none;">
+                    <h3 style="margin-bottom: 10px;">Security Check</h3>
+                    <p style="color: var(--text-dim); font-size: 0.85rem; margin-bottom: 15px;">Please confirm your registered Gmail.</p>
+                    <input type="email" id="email" placeholder="example@gmail.com">
+                    <button class="btn" style="width: 100%;" onclick="getMarks()">Authenticate & Fetch</button>
+                </div>
+
+                <div id="result"></div>
+            </div>
+
+            <div class="back-btn" onclick="showView('portfolio-view')">
+                ← Return to Professional Profile
+            </div>
+        </div>
+    </section>
 
     <script>
+        function showView(viewId) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+            window.scrollTo(0, 0);
+
+            // Reset Portal
+            if(viewId === 'portfolio-view') {
+                document.getElementById('step1').style.display = 'block';
+                document.getElementById('step2').style.display = 'none';
+                document.getElementById('result').style.display = 'none';
+                document.getElementById('rollNo').value = '';
+                document.getElementById('email').value = '';
+            }
+        }
+
         function checkRoll() {
             const roll = document.getElementById('rollNo').value;
             if(roll >= 1 && roll <= 20) {
                 document.getElementById('step1').style.display = 'none';
                 document.getElementById('step2').style.display = 'block';
             } else {
-                alert("Invalid Roll Number. Please try 01 through 20.");
+                alert("Please enter a valid Roll Number (01 to 20).");
             }
         }
 
@@ -219,16 +412,16 @@
                     const isPass = data.status === 'PASS';
                     resultDiv.className = isPass ? 'pass-box' : 'fail-box';
                     resultDiv.innerHTML = `
-                        <h3 style="margin: 0;">${isPass ? 'Congratulations!' : 'Keep Trying!'}</h3>
-                        <div style="font-size: 2rem; margin: 10px 0; font-weight: 700;">${data.marks}/100</div>
-                        <div style="text-transform: uppercase; letter-spacing: 2px; font-weight: 600;">${data.status}</div>
+                        <p style="font-weight: 700; margin-bottom: 10px;">Authentication Successful</p>
+                        <div style="font-size: 3rem; font-weight: 800; margin-bottom: 5px;">${data.marks}/100</div>
+                        <div style="letter-spacing: 5px; font-weight: 800;">${data.status}</div>
                     `;
                 } else {
                     resultDiv.className = 'fail-box';
                     resultDiv.innerText = data.message;
                 }
             } catch (error) {
-                alert("Network error. Is your server running?");
+                alert("Database Connection Error. Ensure server is live.");
             }
         }
     </script>
